@@ -1,0 +1,1551 @@
+<!--
+  templateType: "none"
+  isAvailableForNewContent: false
+-->
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EVOLUA WEB | Criação de Sites Profissionais</title>
+  <link rel="icon" type="image/png" href="{{ get_asset_url('/Gemini_Generated_Image_352d6e94985a984d.png') }}" />
+  <meta name="description" content="Transformamos visitantes em clientes reais. Sites institucionais, landing pages e catálogos WhatsApp com design moderno, velocidade e estratégia." />
+
+  <!-- Google Fonts: Plus Jakarta Sans (Títulos) + Inter (Corpo) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              DEFAULT: '#0B192C',
+              light: '#112240',
+              deep: '#07111F',
+            },
+            gold: {
+              DEFAULT: '#C8A24D',
+              hover: '#B58E3B',
+              soft: '#FBF7EC',
+              bright: '#D4AF37',
+            },
+          },
+          fontFamily: {
+            heading: ['"Plus Jakarta Sans"', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #FFFFFF;
+      color: #0F172A;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      letter-spacing: -0.02em;
+    }
+
+    /* Grade sutil no Hero */
+    .hero-bg {
+      background:
+        radial-gradient(circle at 85% 18%, rgba(37, 99, 235, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 12% 85%, rgba(200, 162, 77, 0.08) 0%, transparent 40%),
+        linear-gradient(180deg, #FFFFFF 0%, #F0F4F8 100%);
+    }
+
+    /* Scroll reveal suave */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Abas de Serviços */
+    .svc-tab {
+      transition: all 0.2s ease;
+    }
+    .svc-tab.active {
+      background-color: #0B192C;
+      color: #FFFFFF;
+      border-color: #0B192C;
+      box-shadow: 0 4px 12px rgba(11, 25, 44, 0.15);
+    }
+    .svc-panel {
+      display: none;
+    }
+    .svc-panel.active {
+      display: grid;
+      animation: fadeIn 0.28s ease forwards;
+    }
+
+    /* Views Internas (SPA: Início / Modelos Feitos / Planos) */
+    .page-view {
+      display: none;
+    }
+    .page-view.active {
+      display: block;
+      animation: fadeIn 0.32s ease forwards;
+    }
+    .nav-tab-btn.active {
+      color: #0B192C;
+      background-color: #F0F4F8;
+      border-color: #CBD5E1;
+    }
+    .model-filter-btn.active {
+      background-color: #0B192C;
+      color: #FFFFFF;
+      border-color: #0B192C;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Acordeão FAQ */
+    .faq-body {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease;
+    }
+    .faq-item.open .faq-body {
+      max-height: 240px;
+    }
+    .faq-item.open .faq-icon {
+      transform: rotate(45deg);
+    }
+    .faq-icon {
+      transition: transform 0.25s ease;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-gold/25 selection:text-navy">
+
+  <!-- =========================================================
+       NAVBAR FIXA E LIMPA (Alinhada com Abas + Hambúrguer à direita)
+       ========================================================= -->
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-[0_1px_10px_rgba(11,25,44,0.04)]">
+    <div class="max-w-6xl mx-auto px-5 sm:px-6">
+      <div class="flex items-center justify-between h-20">
+
+        <!-- Logo Oficial + Fallback Monograma EW -->
+        <button type="button" data-page="inicio" class="page-switch-btn inline-flex items-center gap-3 shrink-0 group text-left" aria-label="Evolua Web - Início">
+          <div class="flex items-center justify-center transition-transform duration-200 group-hover:scale-[1.02]">
+            <img
+              src="{{ get_asset_url('/Gemini_Generated_Image_b4112e449da30421.png') }}"
+              alt="Logo Evolua Web"
+              class="h-20 sm:h-24 w-auto object-contain rounded-lg mix-blend-multiply"
+              onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+            />
+            <div class="hidden flex items-center gap-2.5 pr-1">
+              <svg class="w-9 h-9 shrink-0" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect width="40" height="40" rx="10" fill="#0B192C" />
+                <path d="M9 12H19V15H12.5V18.5H18V21.5H12.5V25H19V28H9V12Z" fill="#C8A24D" />
+                <path d="M21 12L23.7 23.2L26.5 15L29.3 23.2L32 12H35L30.8 28H27.8L26.5 20.5L25.2 28H22.2L18 12H21Z" fill="#FFFFFF" />
+              </svg>
+              <div class="leading-none">
+                <span class="block font-heading font-extrabold text-sm tracking-tight text-navy">EVOLUA</span>
+                <span class="block font-heading font-bold text-[10px] tracking-[0.22em] text-gold">WEB</span>
+              </div>
+            </div>
+          </div>
+        </button>
+
+        <!-- Grupo Direita: Abas Desktop + Menu Hambúrguer -->
+        <div class="flex items-center gap-4">
+          <nav class="hidden md:flex items-center gap-2" aria-label="Navegação principal">
+            <button
+              type="button"
+              data-page="inicio"
+              class="nav-tab-btn page-switch-btn active px-4 py-2 rounded-xl border border-transparent text-sm font-semibold text-slate-600 hover:text-navy hover:bg-slate-100 transition-all"
+            >
+              Início
+            </button>
+            <button
+              type="button"
+              data-page="modelos"
+              class="nav-tab-btn page-switch-btn px-4 py-2 rounded-xl border border-transparent text-sm font-semibold text-slate-600 hover:text-navy hover:bg-slate-100 transition-all"
+            >
+              Modelos Feitos
+            </button>
+            <button
+              type="button"
+              data-page="planos"
+              class="nav-tab-btn page-switch-btn px-4 py-2 rounded-xl border border-transparent text-sm font-semibold text-slate-600 hover:text-navy hover:bg-slate-100 transition-all"
+            >
+              Planos
+            </button>
+          </nav>
+
+          <!-- Botão Menu Hambúrguer (Desktop & Mobile) -->
+          <div class="relative">
+            <button
+              id="menu-btn"
+              type="button"
+              aria-label="Abrir menu de seções"
+              aria-expanded="false"
+              class="p-2.5 rounded-xl border border-slate-200 text-navy hover:bg-slate-100 hover:border-slate-300 transition-colors inline-flex items-center justify-center"
+            >
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+              </svg>
+            </button>
+
+            <!-- Dropdown de Navegação (Desktop & Mobile) -->
+            <div
+              id="mobile-nav"
+              class="hidden absolute right-0 mt-3 w-72 sm:w-80 bg-white border border-slate-200 rounded-2xl shadow-[0_20px_50px_rgba(11,25,44,0.16)] p-3 z-50"
+            >
+              <!-- Abas Principais (visíveis apenas no Mobile dentro do dropdown) -->
+              <div class="md:hidden pb-2.5 mb-2.5 border-b border-slate-100 space-y-1">
+                <p class="px-3 pt-1 pb-1 text-[10px] font-bold uppercase tracking-widest text-slate-400">Páginas</p>
+                <button type="button" data-page="inicio" class="m-link page-switch-btn w-full text-left py-2 px-3 rounded-lg text-sm font-semibold text-navy hover:bg-slate-50">
+                  Início
+                </button>
+                <button type="button" data-page="modelos" class="m-link page-switch-btn w-full text-left py-2 px-3 rounded-lg text-sm font-semibold text-slate-700 hover:bg-slate-50">
+                  Modelos Feitos
+                </button>
+                <button type="button" data-page="planos" class="m-link page-switch-btn w-full text-left py-2 px-3 rounded-lg text-sm font-semibold text-slate-700 hover:bg-slate-50">
+                  Planos
+                </button>
+              </div>
+
+              <!-- Atalhos Diretos para Seções da Página Início -->
+              <div class="space-y-0.5">
+                <p class="px-3 pt-1 pb-1.5 text-[10px] font-bold uppercase tracking-widest text-gold">Seções da Página Início</p>
+                <button type="button" data-anchor="inicio" class="anchor-nav-btn w-full text-left py-2 px-3 rounded-lg text-sm font-medium text-slate-700 hover:text-navy hover:bg-slate-50 flex items-center justify-between transition-colors">
+                  <span>Início (topo)</span>
+                  <span class="text-slate-300 text-xs">↑</span>
+                </button>
+                <button type="button" data-anchor="vantagens" class="anchor-nav-btn w-full text-left py-2 px-3 rounded-lg text-sm font-medium text-slate-700 hover:text-navy hover:bg-slate-50 flex items-center justify-between transition-colors">
+                  <span>Por que ter um site? / Vantagens</span>
+                  <span class="text-slate-300 text-xs">→</span>
+                </button>
+                <button type="button" data-anchor="servicos" class="anchor-nav-btn w-full text-left py-2 px-3 rounded-lg text-sm font-medium text-slate-700 hover:text-navy hover:bg-slate-50 flex items-center justify-between transition-colors">
+                  <span>Serviços</span>
+                  <span class="text-slate-300 text-xs">→</span>
+                </button>
+                <button type="button" data-anchor="pacotes" class="anchor-nav-btn w-full text-left py-2 px-3 rounded-lg text-sm font-medium text-slate-700 hover:text-navy hover:bg-slate-50 flex items-center justify-between transition-colors">
+                  <span>Pacotes em destaque / Planos</span>
+                  <span class="text-slate-300 text-xs">→</span>
+                </button>
+                <button type="button" data-anchor="feedbacks" class="anchor-nav-btn w-full text-left py-2 px-3 rounded-lg text-sm font-medium text-slate-700 hover:text-navy hover:bg-slate-50 flex items-center justify-between transition-colors">
+                  <span>Avaliações / Depoimentos</span>
+                  <span class="text-slate-300 text-xs">→</span>
+                </button>
+                <button type="button" data-anchor="faq" class="anchor-nav-btn w-full text-left py-2 px-3 rounded-lg text-sm font-medium text-slate-700 hover:text-navy hover:bg-slate-50 flex items-center justify-between transition-colors">
+                  <span>Tire suas dúvidas (FAQ)</span>
+                  <span class="text-slate-300 text-xs">→</span>
+                </button>
+                <button type="button" data-anchor="contato" class="anchor-nav-btn w-full text-left py-2 px-3 rounded-lg text-sm font-medium text-slate-700 hover:text-navy hover:bg-slate-50 flex items-center justify-between transition-colors">
+                  <span>Contato</span>
+                  <span class="text-slate-300 text-xs">→</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       VIEW 1: INÍCIO
+       ========================================================= -->
+  <main id="view-inicio" class="page-view active">
+
+    <!-- HERO SECTION CLARA E CONFIÁVEL -->
+    <section id="inicio" class="hero-bg relative overflow-hidden py-16 sm:py-20 lg:py-24 border-b border-slate-200/80">
+      <div class="relative max-w-6xl mx-auto px-5 sm:px-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+
+          <!-- Coluna Esquerda -->
+          <div class="lg:col-span-6 reveal visible">
+            <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-slate-200 shadow-sm text-navy text-[11px] sm:text-xs font-bold uppercase tracking-[0.12em] mb-6">
+              <span class="w-2 h-2 rounded-full bg-gold"></span>
+              Criação de Sites Profissionais
+            </span>
+
+            <h1 class="font-heading font-extrabold text-4xl sm:text-5xl lg:text-[3.25rem] leading-[1.12] tracking-tight text-navy">
+              Seu negócio merece um site que <span class="text-[#1D4ED8]">vende todos os dias</span>
+            </h1>
+
+            <p class="mt-5 text-slate-600 text-base sm:text-lg leading-relaxed max-w-xl">
+              Criamos sites rápidos, modernos e sob medida para transformar visitantes em clientes chamando direto no seu WhatsApp.
+            </p>
+
+            <div class="mt-8 flex flex-col sm:flex-row gap-3.5">
+              <button
+                type="button"
+                data-page="modelos"
+                class="page-switch-btn inline-flex items-center justify-center gap-2.5 bg-navy hover:bg-[#1D4ED8] text-white font-semibold text-sm sm:text-base px-7 py-4 rounded-xl shadow-[0_10px_25px_rgba(11,25,44,0.18)] transition-all hover:-translate-y-0.5"
+              >
+                <span>Ver modelos feitos</span>
+                <svg class="w-4 h-4 text-gold shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6l6 6-6 6" />
+                </svg>
+              </button>
+              <button
+                type="button"
+                data-page="planos"
+                class="page-switch-btn inline-flex items-center justify-center px-7 py-4 rounded-xl bg-white border border-slate-300 hover:border-navy text-navy font-semibold text-sm sm:text-base transition-colors"
+              >
+                Ver planos
+              </button>
+            </div>
+
+            <!-- 3 Checkmarks Rápidos -->
+            <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2.5 text-sm font-medium text-slate-700">
+              <div class="inline-flex items-center gap-2">
+                <span class="w-5 h-5 rounded-full bg-[#1D4ED8]/10 text-[#1D4ED8] flex items-center justify-center text-xs font-bold">✓</span>
+                <span>Entrega ágil</span>
+              </div>
+              <div class="inline-flex items-center gap-2">
+                <span class="w-5 h-5 rounded-full bg-[#1D4ED8]/10 text-[#1D4ED8] flex items-center justify-center text-xs font-bold">✓</span>
+                <span>100% responsivo no celular</span>
+              </div>
+              <div class="inline-flex items-center gap-2">
+                <span class="w-5 h-5 rounded-full bg-[#1D4ED8]/10 text-[#1D4ED8] flex items-center justify-center text-xs font-bold">✓</span>
+                <span>Suporte direto</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Coluna Direita: Mockup Realista de "Site em Criação" -->
+          <div class="lg:col-span-6 reveal visible">
+            <div class="relative pt-4 pb-10 sm:pb-12">
+
+              <!-- Janela do Navegador -->
+              <div class="relative bg-white rounded-2xl border border-slate-200 shadow-[0_24px_55px_rgba(11,25,44,0.12)] overflow-hidden">
+                <!-- Barra Superior macOS + URL -->
+                <div class="flex items-center justify-between px-4 py-3 bg-slate-50 border-b border-slate-200">
+                  <div class="flex items-center gap-1.5">
+                    <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                  </div>
+                  <div class="flex items-center gap-1.5 bg-white border border-slate-200 rounded-md px-3 py-1 text-[11px] font-medium text-slate-500 shadow-sm">
+                    <svg class="w-3 h-3 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M12 11c0 3.517-1.009 6.799-2.753 9.571M9 12a3 3 0 116 0v3H9v-3z" />
+                      <rect x="5" y="11" width="14" height="10" rx="2" />
+                    </svg>
+                    <span>sualoja.com.br</span>
+                  </div>
+                  <span class="hidden sm:inline-block text-[10px] font-bold uppercase tracking-wider text-blue-700 bg-blue-50 px-2 py-0.5 rounded">
+                    Em criação
+                  </span>
+                </div>
+
+                <!-- Conteúdo do Site Preview -->
+                <div class="p-5 sm:p-6 bg-white space-y-5">
+                  <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-2">
+                      <span class="w-6 h-6 rounded-lg bg-navy flex items-center justify-center">
+                        <span class="w-2.5 h-2.5 rounded-sm bg-gold"></span>
+                      </span>
+                      <span class="h-2.5 w-20 rounded-full bg-navy/80"></span>
+                    </div>
+                    <div class="hidden sm:flex items-center gap-3">
+                      <span class="h-2 w-10 rounded-full bg-slate-200"></span>
+                      <span class="h-2 w-10 rounded-full bg-slate-200"></span>
+                      <span class="h-2 w-10 rounded-full bg-slate-200"></span>
+                      <span class="h-6 w-20 rounded-lg bg-navy"></span>
+                    </div>
+                  </div>
+
+                  <div class="grid grid-cols-12 gap-4 items-center rounded-xl bg-gradient-to-br from-[#F0F4F8] to-white border border-slate-100 p-4 sm:p-5">
+                    <div class="col-span-7 space-y-2.5">
+                      <span class="inline-block h-2 w-16 rounded-full bg-gold/80"></span>
+                      <div class="space-y-1.5">
+                        <div class="h-3.5 w-full rounded bg-navy"></div>
+                        <div class="h-3.5 w-4/5 rounded bg-navy/85"></div>
+                      </div>
+                      <div class="space-y-1 pt-1">
+                        <div class="h-2 w-full rounded-full bg-slate-300"></div>
+                        <div class="h-2 w-2/3 rounded-full bg-slate-200"></div>
+                      </div>
+                      <div class="pt-2 flex items-center gap-2">
+                        <div class="h-7 w-28 rounded-lg bg-[#1D4ED8] flex items-center justify-center">
+                          <span class="h-1.5 w-14 rounded-full bg-white/90"></span>
+                        </div>
+                        <div class="h-7 w-16 rounded-lg border border-slate-300 bg-white"></div>
+                      </div>
+                    </div>
+                    <div class="col-span-5">
+                      <div class="aspect-[4/3] rounded-lg bg-gradient-to-br from-navy to-[#1D4ED8] p-3 flex flex-col justify-between shadow-inner">
+                        <div class="flex justify-between items-center">
+                          <span class="w-6 h-1.5 rounded-full bg-white/40"></span>
+                          <span class="w-3 h-3 rounded-full bg-gold"></span>
+                        </div>
+                        <div class="flex items-end gap-1 h-10">
+                          <span class="flex-1 h-4 bg-white/25 rounded-t"></span>
+                          <span class="flex-1 h-6 bg-white/40 rounded-t"></span>
+                          <span class="flex-1 h-8 bg-gold/80 rounded-t"></span>
+                          <span class="flex-1 h-10 bg-gold rounded-t"></span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="grid grid-cols-3 gap-3">
+                    <div class="rounded-lg border border-slate-100 bg-slate-50/70 p-3 space-y-2">
+                      <span class="block w-6 h-6 rounded-md bg-blue-100"></span>
+                      <span class="block h-2 w-3/4 rounded-full bg-navy/75"></span>
+                      <span class="block h-1.5 w-full rounded-full bg-slate-200"></span>
+                    </div>
+                    <div class="rounded-lg border border-slate-100 bg-slate-50/70 p-3 space-y-2">
+                      <span class="block w-6 h-6 rounded-md bg-amber-100"></span>
+                      <span class="block h-2 w-4/5 rounded-full bg-navy/75"></span>
+                      <span class="block h-1.5 w-full rounded-full bg-slate-200"></span>
+                    </div>
+                    <div class="rounded-lg border border-slate-100 bg-slate-50/70 p-3 space-y-2">
+                      <span class="block w-6 h-6 rounded-md bg-emerald-100"></span>
+                      <span class="block h-2 w-2/3 rounded-full bg-navy/75"></span>
+                      <span class="block h-1.5 w-full rounded-full bg-slate-200"></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Card Flutuante Dark Navy (Código + Selos Técnicos) -->
+              <div class="mt-4 sm:mt-0 sm:absolute sm:-bottom-2 sm:-left-4 bg-navy text-white rounded-xl border border-slate-700/80 shadow-[0_18px_40px_rgba(11,25,44,0.28)] p-4 sm:w-[290px]">
+                <div class="flex items-center justify-between mb-2.5 pb-2 border-b border-white/10">
+                  <span class="text-[11px] font-mono text-slate-300">index.html</span>
+                  <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                </div>
+                <pre class="text-[11px] font-mono leading-relaxed text-slate-300"><code><span class="text-sky-300">&lt;section</span> <span class="text-gold">class</span>=<span class="text-emerald-300">"hero"</span><span class="text-sky-300">&gt;</span>
+  <span class="text-sky-300">&lt;h1&gt;</span>Seu site no ar<span class="text-sky-300">&lt;/h1&gt;</span>
+  <span class="text-sky-300">&lt;a</span> <span class="text-gold">href</span>=<span class="text-emerald-300">"#whatsapp"</span><span class="text-sky-300">&gt;</span>
+<span class="text-sky-300">&lt;/section&gt;</span></code></pre>
+                <div class="mt-3 pt-2.5 border-t border-white/10 flex flex-wrap gap-1.5">
+                  <span class="text-[10px] font-semibold px-2 py-0.5 rounded bg-blue-500/20 text-blue-200 border border-blue-400/30">Mobile First</span>
+                  <span class="text-[10px] font-semibold px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-200 border border-emerald-400/30">SEO Ativo</span>
+                  <span class="text-[10px] font-semibold px-2 py-0.5 rounded bg-gold/20 text-gold border border-gold/30">99% Velocidade</span>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO: POR QUE TER UM SITE? -->
+    <section id="vantagens" class="bg-white py-20 sm:py-24 border-b border-slate-200">
+      <div class="max-w-6xl mx-auto px-5 sm:px-6">
+
+        <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+          <span class="text-xs font-bold uppercase tracking-widest text-gold">Por que ter um site?</span>
+          <h2 class="mt-2 font-heading font-extrabold text-3xl sm:text-4xl text-slate-900">
+            Vantagens de contratar a Evolua Web
+          </h2>
+          <p class="mt-3 text-slate-600 text-base leading-relaxed">
+            Redes sociais chamam atenção, mas é o seu site próprio que transmite confiança, organiza seus serviços e fecha negócios todos os dias.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 reveal">
+
+          <!-- Card 1 -->
+          <div class="bg-white border border-slate-200 rounded-2xl p-7 shadow-sm hover:shadow-md transition-shadow">
+            <div class="w-11 h-11 rounded-xl bg-gold-soft text-navy flex items-center justify-center mb-5">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 11c0 3.517-1.009 6.799-2.753 9.571m-3.44-2.04l.054-.09A13.916 13.916 0 008 11a4 4 0 118 0c0 1.017-.07 2.019-.203 3m-2.118 6.844A21.88 21.88 0 0015.171 17m3.839 1.132c.645-2.266.99-4.659.99-7.132A8 8 0 008 4.07M3 15.364c.64-1.319 1-2.8 1-4.364 0-1.457.39-2.823 1.07-4" />
+              </svg>
+            </div>
+            <h3 class="font-heading font-bold text-xl text-slate-900">Independência dos algoritmos</h3>
+            <p class="mt-2.5 text-slate-600 text-sm sm:text-[15px] leading-relaxed">
+              No Instagram, o alcance cai do nada e seu post some em 24 horas. Com um site próprio, sua empresa tem endereço fixo e profissional na internet.
+            </p>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="bg-white border border-slate-200 rounded-2xl p-7 shadow-sm hover:shadow-md transition-shadow">
+            <div class="w-11 h-11 rounded-xl bg-gold-soft text-navy flex items-center justify-center mb-5">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </div>
+            <h3 class="font-heading font-bold text-xl text-slate-900">Vendas e atendimento 24h por dia</h3>
+            <p class="mt-2.5 text-slate-600 text-sm sm:text-[15px] leading-relaxed">
+              Enquanto você descansa, o cliente conhece seus serviços, tira dúvidas e clica no botão pronto do WhatsApp para pedir orçamento.
+            </p>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="bg-white border border-slate-200 rounded-2xl p-7 shadow-sm hover:shadow-md transition-shadow">
+            <div class="w-11 h-11 rounded-xl bg-gold-soft text-navy flex items-center justify-center mb-5">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+              </svg>
+            </div>
+            <h3 class="font-heading font-bold text-xl text-slate-900">Credibilidade imediata</h3>
+            <p class="mt-2.5 text-slate-600 text-sm sm:text-[15px] leading-relaxed">
+              Empresas com site bem construído transmitem muito mais confiança e conseguem cobrar o valor justo pelo próprio trabalho.
+            </p>
+          </div>
+
+          <!-- Card 4 -->
+          <div class="bg-white border border-slate-200 rounded-2xl p-7 shadow-sm hover:shadow-md transition-shadow">
+            <div class="w-11 h-11 rounded-xl bg-gold-soft text-navy flex items-center justify-center mb-5">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+              </svg>
+            </div>
+            <h3 class="font-heading font-bold text-xl text-slate-900">Velocidade e foco no celular</h3>
+            <p class="mt-2.5 text-slate-600 text-sm sm:text-[15px] leading-relaxed">
+              Mais de 80% das pessoas acessam pelo celular. Nossos projetos carregam rápido para você não perder clientes por lentidão.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO: SERVIÇOS (Com Abas Interativas) -->
+    <section id="servicos" class="bg-slate-50 py-20 sm:py-24 border-b border-slate-200">
+      <div class="max-w-6xl mx-auto px-5 sm:px-6">
+
+        <div class="text-center max-w-2xl mx-auto reveal">
+          <span class="text-xs font-bold uppercase tracking-widest text-gold">Nossos Serviços</span>
+          <h2 class="mt-2 font-heading font-extrabold text-3xl sm:text-4xl text-slate-900">
+            O formato certo para o seu objetivo
+          </h2>
+          <p class="mt-3 text-slate-600 text-base">
+            Escolha o tipo de projeto ideal para o momento atual da sua empresa.
+          </p>
+        </div>
+
+        <!-- Botões de Aba em Pill -->
+        <div class="mt-10 flex flex-wrap justify-center gap-3 reveal">
+          <button type="button" data-tab="institucionais" class="svc-tab active text-sm font-semibold px-5 py-2.5 rounded-full border border-slate-200 bg-white text-slate-700 hover:border-navy">
+            Sites Institucionais
+          </button>
+          <button type="button" data-tab="landing" class="svc-tab text-sm font-semibold px-5 py-2.5 rounded-full border border-slate-200 bg-white text-slate-700 hover:border-navy">
+            Landing Pages
+          </button>
+          <button type="button" data-tab="catalogos" class="svc-tab text-sm font-semibold px-5 py-2.5 rounded-full border border-slate-200 bg-white text-slate-700 hover:border-navy">
+            Lojas Virtuais / Catálogos
+          </button>
+        </div>
+
+        <!-- Painéis -->
+        <div class="mt-10 reveal">
+
+          <!-- 1. Sites Institucionais -->
+          <div id="panel-institucionais" class="svc-panel active grid-cols-1 lg:grid-cols-12 gap-8 bg-white border border-slate-200 rounded-2xl p-8 sm:p-10 shadow-sm">
+            <div class="lg:col-span-7">
+              <span class="inline-block text-xs font-bold uppercase tracking-wider text-gold mb-2">Autoridade Completa</span>
+              <h3 class="font-heading font-bold text-2xl sm:text-3xl text-slate-900">Sites Institucionais Sob Medida</h3>
+              <p class="mt-3 text-slate-600 text-sm sm:text-base leading-relaxed">
+                A casa oficial da sua empresa na internet. Apresente sua história, serviços, portfólio e endereço de forma organizada e elegante para conquistar clientes de maior valor.
+              </p>
+              <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm font-medium text-slate-700">
+                <div class="flex items-center gap-2.5"><span class="w-5 h-5 rounded-full bg-gold-soft text-navy flex items-center justify-center text-xs font-bold">✓</span> Estrutura completa de seções</div>
+                <div class="flex items-center gap-2.5"><span class="w-5 h-5 rounded-full bg-gold-soft text-navy flex items-center justify-center text-xs font-bold">✓</span> Design exclusivo da sua marca</div>
+                <div class="flex items-center gap-2.5"><span class="w-5 h-5 rounded-full bg-gold-soft text-navy flex items-center justify-center text-xs font-bold">✓</span> Integração com Google Maps</div>
+                <div class="flex items-center gap-2.5"><span class="w-5 h-5 rounded-full bg-gold-soft text-navy flex items-center justify-center text-xs font-bold">✓</span> Base otimizada para o Google</div>
+              </div>
+            </div>
+            <div class="lg:col-span-5 bg-navy text-white rounded-xl p-7 flex flex-col justify-between">
+              <div>
+                <p class="text-xs font-bold uppercase tracking-wider text-gold">Ideal para</p>
+                <p class="mt-2 text-sm text-slate-200 leading-relaxed">
+                  Clínicas, escritórios de advocacia, contabilidades, construtoras, imobiliárias e empresas consolidadas.
+                </p>
+              </div>
+              <a
+                href="https://wa.me/5535998344010?text=Ol%C3%A1.%20Quero%20saber%20mais%20sobre%20Sites%20Institucionais!"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="mt-6 block text-center bg-gold hover:bg-gold-hover text-navy font-semibold text-sm py-3 rounded-xl transition-colors"
+              >
+                Orçar Site Institucional
+              </a>
+            </div>
+          </div>
+
+          <!-- 2. Landing Pages -->
+          <div id="panel-landing" class="svc-panel grid-cols-1 lg:grid-cols-12 gap-8 bg-white border border-slate-200 rounded-2xl p-8 sm:p-10 shadow-sm">
+            <div class="lg:col-span-7">
+              <span class="inline-block text-xs font-bold uppercase tracking-wider text-gold mb-2">Foco em Conversão</span>
+              <h3 class="font-heading font-bold text-2xl sm:text-3xl text-slate-900">Landing Pages de Alta Conversão</h3>
+              <p class="mt-3 text-slate-600 text-sm sm:text-base leading-relaxed">
+                Uma página única, direta e persuasiva. Feita para transformar cada clique vindo do Google Ads ou Instagram em uma mensagem real no seu WhatsApp.
+              </p>
+              <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm font-medium text-slate-700">
+                <div class="flex items-center gap-2.5"><span class="w-5 h-5 rounded-full bg-gold-soft text-navy flex items-center justify-center text-xs font-bold">✓</span> Texto focado em ação imediata</div>
+                <div class="flex items-center gap-2.5"><span class="w-5 h-5 rounded-full bg-gold-soft text-navy flex items-center justify-center text-xs font-bold">✓</span> Abertura ultrarrápida no 4G</div>
+                <div class="flex items-center gap-2.5"><span class="w-5 h-5 rounded-full bg-gold-soft text-navy flex items-center justify-center text-xs font-bold">✓</span> Botões estratégicos WhatsApp</div>
+                <div class="flex items-center gap-2.5"><span class="w-5 h-5 rounded-full bg-gold-soft text-navy flex items-center justify-center text-xs font-bold">✓</span> Quebra de objeções e FAQ</div>
+              </div>
+            </div>
+            <div class="lg:col-span-5 bg-navy text-white rounded-xl p-7 flex flex-col justify-between">
+              <div>
+                <p class="text-xs font-bold uppercase tracking-wider text-gold">Ideal para</p>
+                <p class="mt-2 text-sm text-slate-200 leading-relaxed">
+                  Prestadores de serviço, profissionais liberais, lançamentos, campanhas locais e anúncios pagos.
+                </p>
+              </div>
+              <a
+                href="https://wa.me/5535998344010?text=Ol%C3%A1.%20Quero%20saber%20mais%20sobre%20Landing%20Pages!"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="mt-6 block text-center bg-gold hover:bg-gold-hover text-navy font-semibold text-sm py-3 rounded-xl transition-colors"
+              >
+                Orçar Landing Page
+              </a>
+            </div>
+          </div>
+
+          <!-- 3. Lojas Virtuais / Catálogos -->
+          <div id="panel-catalogos" class="svc-panel grid-cols-1 lg:grid-cols-12 gap-8 bg-white border border-slate-200 rounded-2xl p-8 sm:p-10 shadow-sm">
+            <div class="lg:col-span-7">
+              <span class="inline-block text-xs font-bold uppercase tracking-wider text-gold mb-2">Vendas Práticas</span>
+              <h3 class="font-heading font-bold text-2xl sm:text-3xl text-slate-900">Lojas Virtuais e Catálogos WhatsApp</h3>
+              <p class="mt-3 text-slate-600 text-sm sm:text-base leading-relaxed">
+                Chega de mandar dezenas de fotos soltas na conversa. Seus produtos ficam organizados por categoria e preço, e o cliente já envia o pedido montado direto para o seu WhatsApp.
+              </p>
+              <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm font-medium text-slate-700">
+                <div class="flex items-center gap-2.5"><span class="w-5 h-5 rounded-full bg-gold-soft text-navy flex items-center justify-center text-xs font-bold">✓</span> Vitrine organizada por categorias</div>
+                <div class="flex items-center gap-2.5"><span class="w-5 h-5 rounded-full bg-gold-soft text-navy flex items-center justify-center text-xs font-bold">✓</span> Pedido pronto no WhatsApp</div>
+                <div class="flex items-center gap-2.5"><span class="w-5 h-5 rounded-full bg-gold-soft text-navy flex items-center justify-center text-xs font-bold">✓</span> Experiência fluida no celular</div>
+                <div class="flex items-center gap-2.5"><span class="w-5 h-5 rounded-full bg-gold-soft text-navy flex items-center justify-center text-xs font-bold">✓</span> Destaque para promoções</div>
+              </div>
+            </div>
+            <div class="lg:col-span-5 bg-navy text-white rounded-xl p-7 flex flex-col justify-between">
+              <div>
+                <p class="text-xs font-bold uppercase tracking-wider text-gold">Ideal para</p>
+                <p class="mt-2 text-sm text-slate-200 leading-relaxed">
+                  Lojas de roupas, decoração, móveis, distribuidoras, docerias e comércios locais.
+                </p>
+              </div>
+              <a
+                href="https://wa.me/5535998344010?text=Ol%C3%A1.%20Quero%20saber%20mais%20sobre%20Cat%C3%A1logos%20WhatsApp!"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="mt-6 block text-center bg-gold hover:bg-gold-hover text-navy font-semibold text-sm py-3 rounded-xl transition-colors"
+              >
+                Orçar Catálogo WhatsApp
+              </a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO: PACOTES DE SITES -->
+    <section id="pacotes" class="bg-white py-20 sm:py-24 border-b border-slate-200">
+      <div class="max-w-6xl mx-auto px-5 sm:px-6">
+
+        <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+          <span class="text-xs font-bold uppercase tracking-widest text-gold">Pacotes de Sites</span>
+          <h2 class="mt-2 font-heading font-extrabold text-3xl sm:text-4xl text-slate-900">
+            Planos claros para cada fase
+          </h2>
+          <p class="mt-3 text-slate-600 text-base">
+            Escolha o pacote ideal e clique para receber os valores exatos direto no nosso WhatsApp.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch reveal">
+
+          <!-- Pacote 1 -->
+          <div class="bg-white border border-slate-200 rounded-2xl p-8 flex flex-col justify-between shadow-sm hover:shadow-md transition-shadow">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Entrada Rápida</span>
+              <h3 class="mt-2 font-heading font-bold text-2xl text-slate-900">Start / Presença</h3>
+              <p class="mt-2 text-sm text-slate-600">Página única profissional para começar a captar clientes.</p>
+
+              <div class="my-6 py-3.5 border-y border-slate-100 text-sm text-slate-700">
+                Prazo médio: <span class="font-semibold text-navy">5 a 7 dias úteis</span>
+              </div>
+
+              <ul class="space-y-3 text-sm text-slate-600">
+                <li class="flex items-start gap-2.5"><span class="text-gold font-bold">✓</span> Landing Page focada em WhatsApp</li>
+                <li class="flex items-start gap-2.5"><span class="text-gold font-bold">✓</span> Layout 100% adaptado ao celular</li>
+                <li class="flex items-start gap-2.5"><span class="text-gold font-bold">✓</span> Copy organizada e persuasiva</li>
+                <li class="flex items-start gap-2.5"><span class="text-gold font-bold">✓</span> Auxílio no domínio e hospedagem</li>
+              </ul>
+            </div>
+
+            <a
+              href="https://wa.me/5535998344010?text=Ol%C3%A1.%20Quero%20consultar%20o%20valor%20do%20pacote%20Start%20%2F%20Presen%C3%A7a!"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="mt-8 block text-center border border-navy text-navy hover:bg-navy hover:text-white font-semibold text-sm py-3.5 rounded-xl transition-colors"
+            >
+              Consultar valor Start
+            </a>
+          </div>
+
+          <!-- Pacote 2 (Destaque Navy + Gold) -->
+          <div class="relative bg-navy text-white border-2 border-gold rounded-2xl p-8 flex flex-col justify-between shadow-xl">
+            <span class="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-gold text-navy font-bold text-xs uppercase tracking-wider px-4 py-1 rounded-full shadow">
+              Mais Procurado
+            </span>
+
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-gold">Melhor Custo-Benefício</span>
+              <h3 class="mt-2 font-heading font-bold text-2xl text-white">Pro / Conversão</h3>
+              <p class="mt-2 text-sm text-slate-300">Site institucional completo com design sob medida e foco em vendas.</p>
+
+              <div class="my-6 py-3.5 border-y border-white/15 text-sm text-slate-200">
+                Prazo médio: <span class="font-semibold text-gold">10 a 15 dias úteis</span>
+              </div>
+
+              <ul class="space-y-3 text-sm text-slate-200">
+                <li class="flex items-start gap-2.5"><span class="text-gold font-bold">✓</span> Até 5 páginas ou seções completas</li>
+                <li class="flex items-start gap-2.5"><span class="text-gold font-bold">✓</span> Identidade visual exclusiva</li>
+                <li class="flex items-start gap-2.5"><span class="text-gold font-bold">✓</span> SEO base para aparecer no Google</li>
+                <li class="flex items-start gap-2.5"><span class="text-gold font-bold">✓</span> Seção de provas, FAQ e mapa</li>
+                <li class="flex items-start gap-2.5"><span class="text-gold font-bold">✓</span> Botões estratégicos WhatsApp</li>
+              </ul>
+            </div>
+
+            <a
+              href="https://wa.me/5535998344010?text=Ol%C3%A1.%20Quero%20consultar%20o%20valor%20do%20pacote%20Pro%20%2F%20Convers%C3%A3o!"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="mt-8 block text-center bg-gold hover:bg-gold-hover text-navy font-semibold text-sm py-3.5 rounded-xl transition-colors"
+            >
+              Consultar valor Pro
+            </a>
+          </div>
+
+          <!-- Pacote 3 -->
+          <div class="bg-white border border-slate-200 rounded-2xl p-8 flex flex-col justify-between shadow-sm hover:shadow-md transition-shadow">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Vendas Online</span>
+              <h3 class="mt-2 font-heading font-bold text-2xl text-slate-900">Catálogo / Loja</h3>
+              <p class="mt-2 text-sm text-slate-600">Vitrine completa para o cliente escolher e pedir no WhatsApp.</p>
+
+              <div class="my-6 py-3.5 border-y border-slate-100 text-sm text-slate-700">
+                Prazo médio: <span class="font-semibold text-navy">15 a 25 dias úteis</span>
+              </div>
+
+              <ul class="space-y-3 text-sm text-slate-600">
+                <li class="flex items-start gap-2.5"><span class="text-gold font-bold">✓</span> Produtos organizados por categoria</li>
+                <li class="flex items-start gap-2.5"><span class="text-gold font-bold">✓</span> Carrinho integrado ao WhatsApp</li>
+                <li class="flex items-start gap-2.5"><span class="text-gold font-bold">✓</span> Velocidade otimizada no celular</li>
+                <li class="flex items-start gap-2.5"><span class="text-gold font-bold">✓</span> Orientação para atualizar itens</li>
+              </ul>
+            </div>
+
+            <a
+              href="https://wa.me/5535998344010?text=Ol%C3%A1.%20Quero%20consultar%20o%20valor%20do%20pacote%20Cat%C3%A1logo%20%2F%20Loja!"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="mt-8 block text-center border border-navy text-navy hover:bg-navy hover:text-white font-semibold text-sm py-3.5 rounded-xl transition-colors"
+            >
+              Consultar valor Catálogo
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO: DEPOIMENTOS (Avatares em Monograma Seguros) -->
+    <section id="feedbacks" class="bg-slate-50 py-20 sm:py-24 border-b border-slate-200">
+      <div class="max-w-6xl mx-auto px-5 sm:px-6">
+
+        <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+          <span class="text-xs font-bold uppercase tracking-widest text-gold">Feedbacks e Resultados</span>
+          <h2 class="mt-2 font-heading font-extrabold text-3xl sm:text-4xl text-slate-900">
+            O que nossos clientes dizem
+          </h2>
+          <p class="mt-3 text-slate-500 text-xs sm:text-sm">
+            Identidade preservada com monogramas tipográficos (sem uso de fotos de terceiros).
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 reveal">
+
+          <!-- Depoimento 1: MC -->
+          <article class="bg-white border border-slate-200 rounded-2xl p-7 flex flex-col justify-between shadow-sm hover:shadow-md transition-shadow">
+            <div>
+              <div class="flex items-center gap-0.5 text-gold text-base mb-4" aria-label="5 estrelas">★★★★★</div>
+              <p class="text-slate-600 text-sm sm:text-[15px] leading-relaxed">
+                “Antes a gente dependia só de indicação e do Instagram. Depois que o site entrou no ar, os clientes chegam no WhatsApp muito mais decididos e confiando no nosso trabalho.”
+              </p>
+            </div>
+            <div class="mt-7 pt-5 border-t border-slate-100 flex items-center gap-3.5">
+              <div class="w-11 h-11 rounded-full bg-gradient-to-br from-navy to-navy-light text-gold font-heading font-bold text-sm flex items-center justify-center shrink-0 shadow-sm">
+                MC
+              </div>
+              <div>
+                <div class="font-semibold text-sm text-slate-900">M. Carvalho</div>
+                <div class="text-xs text-slate-500">Clínica Odontológica • MG</div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Depoimento 2: RA -->
+          <article class="bg-white border border-slate-200 rounded-2xl p-7 flex flex-col justify-between shadow-sm hover:shadow-md transition-shadow">
+            <div>
+              <div class="flex items-center gap-0.5 text-gold text-base mb-4" aria-label="5 estrelas">★★★★★</div>
+              <p class="text-slate-600 text-sm sm:text-[15px] leading-relaxed">
+                “Queria um visual sério e profissional, sem parecer site pronto de internet. Ficou impecável no celular e o atendimento foi super transparente do início ao fim.”
+              </p>
+            </div>
+            <div class="mt-7 pt-5 border-t border-slate-100 flex items-center gap-3.5">
+              <div class="w-11 h-11 rounded-full bg-gradient-to-br from-gold to-gold-hover text-navy font-heading font-bold text-sm flex items-center justify-center shrink-0 shadow-sm">
+                RA
+              </div>
+              <div>
+                <div class="font-semibold text-sm text-slate-900">R. Almeida</div>
+                <div class="text-xs text-slate-500">Escritório de Advocacia • MG</div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Depoimento 3: FL -->
+          <article class="bg-white border border-slate-200 rounded-2xl p-7 flex flex-col justify-between shadow-sm hover:shadow-md transition-shadow">
+            <div>
+              <div class="flex items-center gap-0.5 text-gold text-base mb-4" aria-label="5 estrelas">★★★★★</div>
+              <p class="text-slate-600 text-sm sm:text-[15px] leading-relaxed">
+                “O catálogo online facilitou demais nossas vendas. Agora mandamos um único link para o cliente ver tudo organizado e ele já envia o pedido direto no WhatsApp.”
+              </p>
+            </div>
+            <div class="mt-7 pt-5 border-t border-slate-100 flex items-center gap-3.5">
+              <div class="w-11 h-11 rounded-full bg-gradient-to-br from-emerald-700 to-navy text-emerald-100 font-heading font-bold text-sm flex items-center justify-center shrink-0 shadow-sm">
+                FL
+              </div>
+              <div>
+                <div class="font-semibold text-sm text-slate-900">F. Lima</div>
+                <div class="text-xs text-slate-500">Loja de Decoração • MG</div>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO: FAQ ACORDEÃO -->
+    <section id="faq" class="bg-white py-20 sm:py-24">
+      <div class="max-w-3xl mx-auto px-5 sm:px-6 reveal">
+
+        <div class="text-center mb-12">
+          <span class="text-xs font-bold uppercase tracking-widest text-gold">Tire suas dúvidas</span>
+          <h2 class="mt-2 font-heading font-extrabold text-3xl sm:text-4xl text-slate-900">
+            Perguntas Frequentes
+          </h2>
+        </div>
+
+        <div class="space-y-3">
+          <div class="faq-item bg-slate-50 border border-slate-200 rounded-xl px-6">
+            <button type="button" class="faq-btn w-full py-5 flex items-center justify-between text-left gap-4">
+              <span class="font-heading font-bold text-sm sm:text-base text-slate-900">Qual é o prazo para o site ficar pronto?</span>
+              <span class="faq-icon text-2xl font-light text-gold shrink-0">+</span>
+            </button>
+            <div class="faq-body">
+              <p class="pb-5 text-sm text-slate-600 leading-relaxed">
+                Landing Pages ficam prontas de 5 a 7 dias úteis. Sites institucionais levam de 10 a 15 dias úteis, e catálogos WhatsApp de 15 a 25 dias úteis após o envio das informações do seu negócio.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item bg-slate-50 border border-slate-200 rounded-xl px-6">
+            <button type="button" class="faq-btn w-full py-5 flex items-center justify-between text-left gap-4">
+              <span class="font-heading font-bold text-sm sm:text-base text-slate-900">Como funciona domínio e hospedagem?</span>
+              <span class="faq-icon text-2xl font-light text-gold shrink-0">+</span>
+            </button>
+            <div class="faq-body">
+              <p class="pb-5 text-sm text-slate-600 leading-relaxed">
+                Você paga a criação do site uma única vez. O domínio (ex: suaempresa.com.br) e a hospedagem são registrados no seu nome e nós te orientamos em cada passo.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item bg-slate-50 border border-slate-200 rounded-xl px-6">
+            <button type="button" class="faq-btn w-full py-5 flex items-center justify-between text-left gap-4">
+              <span class="font-heading font-bold text-sm sm:text-base text-slate-900">Quais são as formas de pagamento?</span>
+              <span class="faq-icon text-2xl font-light text-gold shrink-0">+</span>
+            </button>
+            <div class="faq-body">
+              <p class="pb-5 text-sm text-slate-600 leading-relaxed">
+                Trabalhamos com Pix (sinal para iniciar + restante na entrega) e cartão de crédito. No WhatsApp te enviamos o orçamento detalhado e as condições ideais.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item bg-slate-50 border border-slate-200 rounded-xl px-6">
+            <button type="button" class="faq-btn w-full py-5 flex items-center justify-between text-left gap-4">
+              <span class="font-heading font-bold text-sm sm:text-base text-slate-900">O site funciona bem no celular?</span>
+              <span class="faq-icon text-2xl font-light text-gold shrink-0">+</span>
+            </button>
+            <div class="faq-body">
+              <p class="pb-5 text-sm text-slate-600 leading-relaxed">
+                Sim! Todos os projetos são desenvolvidos com foco total em celular (mobile-first), garantindo leitura confortável, velocidade e botão de WhatsApp sempre acessível.
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================
+       VIEW 2: MODELOS FEITOS (Portfólio Interno)
+       ========================================================= -->
+  <section id="view-modelos" class="page-view bg-[#F0F4F8] py-16 sm:py-20 min-h-[70vh]">
+    <div class="max-w-6xl mx-auto px-5 sm:px-6">
+
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-slate-200 text-navy text-xs font-bold uppercase tracking-widest shadow-sm">
+          <span class="w-2 h-2 rounded-full bg-gold"></span>
+          Portfólio Interativo
+        </span>
+        <h2 class="mt-4 font-heading font-extrabold text-3xl sm:text-4xl text-navy">
+          Modelos de sites feitos
+        </h2>
+        <p class="mt-3 text-slate-600 text-base">
+          Explore exemplos reais de estruturas que criamos para diferentes nichos. Todos são 100% personalizáveis com a sua marca.
+        </p>
+      </div>
+
+      <!-- Filtros por Categoria -->
+      <div class="flex flex-wrap justify-center gap-2.5 mb-12">
+        <button type="button" data-filter="todos" class="model-filter-btn active px-4 py-2 rounded-full text-sm font-semibold border border-slate-300 bg-white text-slate-700 transition-all">
+          Todos (6)
+        </button>
+        <button type="button" data-filter="loja" class="model-filter-btn px-4 py-2 rounded-full text-sm font-semibold border border-slate-300 bg-white text-slate-700 hover:border-navy transition-all">
+          Lojas &amp; Delivery
+        </button>
+        <button type="button" data-filter="servicos" class="model-filter-btn px-4 py-2 rounded-full text-sm font-semibold border border-slate-300 bg-white text-slate-700 hover:border-navy transition-all">
+          Clínicas &amp; Escritórios
+        </button>
+        <button type="button" data-filter="empresas" class="model-filter-btn px-4 py-2 rounded-full text-sm font-semibold border border-slate-300 bg-white text-slate-700 hover:border-navy transition-all">
+          Imobiliária &amp; Auto
+        </button>
+      </div>
+
+      <!-- Grid de Modelos -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+
+        <!-- Modelo 1: Moda / Loja -->
+        <article class="model-card bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl transition-all hover:-translate-y-1 flex flex-col" data-category="loja">
+          <div class="bg-slate-100 border-b border-slate-200 px-3.5 py-2 flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-rose-400"></span>
+            <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            <span class="ml-2 text-[10px] text-slate-500 font-medium">bellamoda.com.br</span>
+          </div>
+          <div class="p-4 bg-gradient-to-br from-rose-50 to-white h-44 flex flex-col justify-between">
+            <div class="flex justify-between items-center">
+              <span class="font-heading font-bold text-xs text-rose-900">BELLA MODA</span>
+              <span class="text-[10px] bg-rose-600 text-white px-2 py-0.5 rounded-full">Catálogo</span>
+            </div>
+            <div class="grid grid-cols-3 gap-2">
+              <div class="bg-white rounded-lg p-1.5 border border-rose-100 shadow-sm"><div class="h-12 bg-rose-200/70 rounded"></div><div class="mt-1 h-1.5 w-3/4 bg-slate-300 rounded"></div></div>
+              <div class="bg-white rounded-lg p-1.5 border border-rose-100 shadow-sm"><div class="h-12 bg-amber-200/70 rounded"></div><div class="mt-1 h-1.5 w-3/4 bg-slate-300 rounded"></div></div>
+              <div class="bg-white rounded-lg p-1.5 border border-rose-100 shadow-sm"><div class="h-12 bg-slate-200 rounded"></div><div class="mt-1 h-1.5 w-3/4 bg-slate-300 rounded"></div></div>
+            </div>
+            <div class="h-2 w-2/3 bg-rose-300/70 rounded"></div>
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-gold">Moda / Loja</span>
+              <h3 class="mt-1 font-heading font-bold text-lg text-navy">Vitrine Virtual de Roupas</h3>
+              <p class="mt-2 text-sm text-slate-600">Catálogo organizado por categorias com botão de pedido direto no WhatsApp.</p>
+            </div>
+            <a href="https://wa.me/5535998344010?text=Ol%C3%A1.%20Gostei%20do%20modelo%20de%20Moda%2FLoja%20e%20quero%20saber%20os%20valores!" target="_blank" rel="noopener noreferrer" class="mt-5 block text-center text-sm font-semibold py-2.5 rounded-xl bg-navy hover:bg-[#1D4ED8] text-white transition-colors">
+              Quero um modelo assim
+            </a>
+          </div>
+        </article>
+
+        <!-- Modelo 2: Delivery / Restaurante -->
+        <article class="model-card bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl transition-all hover:-translate-y-1 flex flex-col" data-category="loja">
+          <div class="bg-slate-100 border-b border-slate-200 px-3.5 py-2 flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-rose-400"></span>
+            <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            <span class="ml-2 text-[10px] text-slate-500 font-medium">saborbrasa.com.br</span>
+          </div>
+          <div class="p-4 bg-gradient-to-br from-amber-50 to-orange-50 h-44 flex flex-col justify-between">
+            <div class="flex justify-between items-center">
+              <span class="font-heading font-bold text-xs text-orange-950">SABOR &amp; BRASA</span>
+              <span class="text-[10px] bg-orange-600 text-white px-2 py-0.5 rounded-full">Delivery</span>
+            </div>
+            <div class="space-y-2">
+              <div class="bg-white rounded-lg p-2 border border-orange-100 flex items-center justify-between">
+                <div class="flex items-center gap-2"><span class="w-7 h-7 rounded bg-orange-300/70"></span><span class="h-2 w-20 bg-slate-400 rounded"></span></div>
+                <span class="text-[10px] font-bold text-orange-700">R$ 32</span>
+              </div>
+              <div class="bg-white rounded-lg p-2 border border-orange-100 flex items-center justify-between">
+                <div class="flex items-center gap-2"><span class="w-7 h-7 rounded bg-amber-300/70"></span><span class="h-2 w-24 bg-slate-400 rounded"></span></div>
+                <span class="text-[10px] font-bold text-orange-700">R$ 45</span>
+              </div>
+            </div>
+            <div class="h-5 w-full rounded bg-emerald-600"></div>
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-gold">Delivery / Restaurante</span>
+              <h3 class="mt-1 font-heading font-bold text-lg text-navy">Cardápio Digital Rápido</h3>
+              <p class="mt-2 text-sm text-slate-600">Menu limpo para celular onde o cliente escolhe o lanche e envia o pedido pronto.</p>
+            </div>
+            <a href="https://wa.me/5535998344010?text=Ol%C3%A1.%20Gostei%20do%20modelo%20de%20Delivery%2FRestaurante%20e%20quero%20saber%20os%20valores!" target="_blank" rel="noopener noreferrer" class="mt-5 block text-center text-sm font-semibold py-2.5 rounded-xl bg-navy hover:bg-[#1D4ED8] text-white transition-colors">
+              Quero um modelo assim
+            </a>
+          </div>
+        </article>
+
+        <!-- Modelo 3: Clínica / Serviços -->
+        <article class="model-card bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl transition-all hover:-translate-y-1 flex flex-col" data-category="servicos">
+          <div class="bg-slate-100 border-b border-slate-200 px-3.5 py-2 flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-rose-400"></span>
+            <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            <span class="ml-2 text-[10px] text-slate-500 font-medium">clinicavida.com.br</span>
+          </div>
+          <div class="p-4 bg-gradient-to-br from-sky-50 to-white h-44 flex flex-col justify-between">
+            <div class="flex justify-between items-center">
+              <span class="font-heading font-bold text-xs text-sky-950">CLÍNICA VIDA</span>
+              <span class="text-[10px] bg-sky-600 text-white px-2 py-0.5 rounded-full">Saúde</span>
+            </div>
+            <div class="rounded-lg bg-white border border-sky-100 p-3 space-y-1.5">
+              <div class="h-2.5 w-3/4 bg-sky-900/80 rounded"></div>
+              <div class="h-2 w-full bg-slate-200 rounded"></div>
+              <div class="pt-1"><span class="inline-block h-5 w-24 rounded bg-sky-600"></span></div>
+            </div>
+            <div class="grid grid-cols-3 gap-2">
+              <div class="h-6 rounded bg-sky-100"></div>
+              <div class="h-6 rounded bg-sky-100"></div>
+              <div class="h-6 rounded bg-sky-100"></div>
+            </div>
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-gold">Clínica / Serviços</span>
+              <h3 class="mt-1 font-heading font-bold text-lg text-navy">Site Institucional Médico</h3>
+              <p class="mt-2 text-sm text-slate-600">Apresentação profissional de especialidades, equipe e agendamento rápido.</p>
+            </div>
+            <a href="https://wa.me/5535998344010?text=Ol%C3%A1.%20Gostei%20do%20modelo%20de%20Cl%C3%ADnica%2FServi%C3%A7os%20e%20quero%20saber%20os%20valores!" target="_blank" rel="noopener noreferrer" class="mt-5 block text-center text-sm font-semibold py-2.5 rounded-xl bg-navy hover:bg-[#1D4ED8] text-white transition-colors">
+              Quero um modelo assim
+            </a>
+          </div>
+        </article>
+
+        <!-- Modelo 4: Advocacia / Escritório -->
+        <article class="model-card bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl transition-all hover:-translate-y-1 flex flex-col" data-category="servicos">
+          <div class="bg-slate-100 border-b border-slate-200 px-3.5 py-2 flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-rose-400"></span>
+            <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            <span class="ml-2 text-[10px] text-slate-500 font-medium">silvaadv.com.br</span>
+          </div>
+          <div class="p-4 bg-navy h-44 flex flex-col justify-between text-white">
+            <div class="flex justify-between items-center">
+              <span class="font-heading font-bold text-xs text-gold">SILVA &amp; ADV</span>
+              <span class="text-[10px] border border-gold/60 text-gold px-2 py-0.5 rounded">Jurídico</span>
+            </div>
+            <div class="space-y-1.5">
+              <div class="h-3 w-4/5 bg-white/90 rounded"></div>
+              <div class="h-2 w-3/5 bg-white/40 rounded"></div>
+              <div class="pt-1"><span class="inline-block h-5 w-24 rounded bg-gold"></span></div>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div class="h-8 rounded bg-white/10 border border-white/10"></div>
+              <div class="h-8 rounded bg-white/10 border border-white/10"></div>
+            </div>
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-gold">Advocacia / Escritório</span>
+              <h3 class="mt-1 font-heading font-bold text-lg text-navy">Landing Page de Autoridade</h3>
+              <p class="mt-2 text-sm text-slate-600">Design sóbrio em azul-marinho e dourado que transmite confiança imediata.</p>
+            </div>
+            <a href="https://wa.me/5535998344010?text=Ol%C3%A1.%20Gostei%20do%20modelo%20de%20Advocacia%2FEscrit%C3%B3rio%20e%20quero%20saber%20os%20valores!" target="_blank" rel="noopener noreferrer" class="mt-5 block text-center text-sm font-semibold py-2.5 rounded-xl bg-navy hover:bg-[#1D4ED8] text-white transition-colors">
+              Quero um modelo assim
+            </a>
+          </div>
+        </article>
+
+        <!-- Modelo 5: Imobiliária -->
+        <article class="model-card bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl transition-all hover:-translate-y-1 flex flex-col" data-category="empresas">
+          <div class="bg-slate-100 border-b border-slate-200 px-3.5 py-2 flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-rose-400"></span>
+            <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            <span class="ml-2 text-[10px] text-slate-500 font-medium">horizonteimoveis.com.br</span>
+          </div>
+          <div class="p-4 bg-gradient-to-br from-emerald-50 to-white h-44 flex flex-col justify-between">
+            <div class="flex justify-between items-center">
+              <span class="font-heading font-bold text-xs text-emerald-950">HORIZONTE IMÓVEIS</span>
+              <span class="text-[10px] bg-emerald-700 text-white px-2 py-0.5 rounded-full">Imóveis</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div class="bg-white rounded-lg p-1.5 border border-emerald-100"><div class="h-14 rounded bg-emerald-200/70"></div><div class="mt-1.5 h-1.5 w-2/3 bg-slate-400 rounded"></div></div>
+              <div class="bg-white rounded-lg p-1.5 border border-emerald-100"><div class="h-14 rounded bg-teal-200/70"></div><div class="mt-1.5 h-1.5 w-2/3 bg-slate-400 rounded"></div></div>
+            </div>
+            <div class="h-2 w-1/2 bg-emerald-300 rounded"></div>
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-gold">Imobiliária</span>
+              <h3 class="mt-1 font-heading font-bold text-lg text-navy">Portal de Imóveis &amp; Aluguel</h3>
+              <p class="mt-2 text-sm text-slate-600">Cards de casas e apartamentos com filtros, galeria e contato por imóvel.</p>
+            </div>
+            <a href="https://wa.me/5535998344010?text=Ol%C3%A1.%20Gostei%20do%20modelo%20de%20Imobili%C3%A1ria%20e%20quero%20saber%20os%20valores!" target="_blank" rel="noopener noreferrer" class="mt-5 block text-center text-sm font-semibold py-2.5 rounded-xl bg-navy hover:bg-[#1D4ED8] text-white transition-colors">
+              Quero um modelo assim
+            </a>
+          </div>
+        </article>
+
+        <!-- Modelo 6: Auto Peças -->
+        <article class="model-card bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl transition-all hover:-translate-y-1 flex flex-col" data-category="empresas">
+          <div class="bg-slate-100 border-b border-slate-200 px-3.5 py-2 flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-rose-400"></span>
+            <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            <span class="ml-2 text-[10px] text-slate-500 font-medium">minasautopecas.com.br</span>
+          </div>
+          <div class="p-4 bg-gradient-to-br from-slate-800 to-slate-950 h-44 flex flex-col justify-between text-white">
+            <div class="flex justify-between items-center">
+              <span class="font-heading font-bold text-xs text-blue-300">MINAS AUTO</span>
+              <span class="text-[10px] bg-[#1D4ED8] text-white px-2 py-0.5 rounded-full">Peças</span>
+            </div>
+            <div class="bg-white/10 border border-white/10 rounded-lg p-3 space-y-2">
+              <div class="h-2.5 w-3/4 bg-white rounded"></div>
+              <div class="h-2 w-1/2 bg-blue-300/70 rounded"></div>
+            </div>
+            <div class="grid grid-cols-3 gap-2">
+              <div class="h-7 rounded bg-white/15"></div>
+              <div class="h-7 rounded bg-white/15"></div>
+              <div class="h-7 rounded bg-blue-500/80"></div>
+            </div>
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-gold">Auto Peças</span>
+              <h3 class="mt-1 font-heading font-bold text-lg text-navy">Catálogo de Peças &amp; Serviços</h3>
+              <p class="mt-2 text-sm text-slate-600">Destaque para orçamento rápido de peças, troca de óleo e atendimento local.</p>
+            </div>
+            <a href="https://wa.me/5535998344010?text=Ol%C3%A1.%20Gostei%20do%20modelo%20de%20Auto%20Pe%C3%A7as%20e%20quero%20saber%20os%20valores!" target="_blank" rel="noopener noreferrer" class="mt-5 block text-center text-sm font-semibold py-2.5 rounded-xl bg-navy hover:bg-[#1D4ED8] text-white transition-colors">
+              Quero um modelo assim
+            </a>
+          </div>
+        </article>
+      <!-- Callout para ver planos (Sem ancorar em preço baixo) -->
+      <div class="mt-14 bg-white border border-slate-200 rounded-2xl p-8 flex flex-col sm:flex-row items-center justify-between gap-6 shadow-sm">
+        <div>
+          <h3 class="font-heading font-bold text-xl text-navy">Gostou de algum estilo?</h3>
+          <p class="mt-1 text-sm text-slate-600">Confira o plano ideal para o momento do seu negócio.</p>
+        </div>
+        <button type="button" data-page="planos" class="page-switch-btn shrink-0 px-7 py-3.5 rounded-xl bg-gold hover:bg-gold-hover text-navy font-bold text-sm transition-colors shadow-sm">
+          Ver página de Planos →
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       VIEW 3: PLANOS (Foco em Entregas, Benefícios & Resultado)
+       ========================================================= -->
+  <section id="view-planos" class="page-view bg-white py-16 sm:py-20 min-h-[70vh]">
+    <div class="max-w-6xl mx-auto px-5 sm:px-6">
+
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F0F4F8] border border-slate-200 text-navy text-xs font-bold uppercase tracking-widest">
+          <span class="w-2 h-2 rounded-full bg-gold"></span>
+          Soluções Sob Medida
+        </span>
+        <h2 class="mt-4 font-heading font-extrabold text-3xl sm:text-4xl text-navy">
+          Escolha o plano ideal para o seu negócio
+        </h2>
+        <p class="mt-3 text-slate-600 text-base">
+          Cada plano é pensado para um objetivo claro. Veja exatamente o que fazemos e os resultados que você vai conquistar no seu dia a dia.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-7 items-stretch">
+
+        <!-- Plano Start Digital -->
+        <div class="bg-white border border-slate-200 rounded-2xl p-8 flex flex-col justify-between shadow-sm hover:shadow-lg transition-shadow">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Para Começar</span>
+            <h3 class="mt-2 font-heading font-bold text-2xl text-navy">Start Digital</h3>
+            <p class="mt-2 text-sm text-slate-600">Uma página única profissional, rápida e direta para apresentar seu negócio e gerar contatos.</p>
+
+            <!-- O que você vai conseguir -->
+            <div class="my-6 rounded-xl bg-slate-50 border border-slate-200/80 p-4">
+              <p class="text-[11px] font-bold uppercase tracking-wider text-navy mb-2">O que você vai conseguir</p>
+              <ul class="space-y-2 text-xs sm:text-[13px] text-slate-600 leading-relaxed">
+                <li class="flex items-start gap-2"><span class="text-emerald-600 font-bold">●</span> Presença profissional imediata na internet.</li>
+                <li class="flex items-start gap-2"><span class="text-emerald-600 font-bold">●</span> Um link único para enviar no Instagram e WhatsApp.</li>
+                <li class="flex items-start gap-2"><span class="text-emerald-600 font-bold">●</span> Mais facilidade para o cliente entender seu serviço e chamar você.</li>
+              </ul>
+            </div>
+
+            <p class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">O que inclui</p>
+            <ul class="space-y-3 text-sm text-slate-600">
+              <li class="flex items-start gap-2.5"><span class="text-gold font-bold">✓</span> 1 página única (Cartão Digital ou Landing Page)</li>
+              <li class="flex items-start gap-2.5"><span class="text-gold font-bold">✓</span> Apresentação clara da sua marca e serviços</li>
+              <li class="flex items-start gap-2.5"><span class="text-gold font-bold">✓</span> Botão direto e estratégico para o WhatsApp</li>
+              <li class="flex items-start gap-2.5"><span class="text-gold font-bold">✓</span> Layout 100% adaptado para celular</li>
+            </ul>
+          </div>
+
+          <a
+            href="https://wa.me/5535998344010?text=Ol%C3%A1.%20Gostei%20do%20plano%20Start%20Digital%20e%20quero%20solicitar%20uma%20proposta!"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="mt-8 block text-center border-2 border-navy text-navy hover:bg-navy hover:text-white font-bold text-sm py-3.5 rounded-xl transition-colors"
+          >
+            Solicitar proposta Start
+          </a>
+        </div>
+
+        <!-- Plano Pro / Institucional (Destaque Navy + Gold) -->
+        <div class="relative bg-navy text-white border-2 border-gold rounded-2xl p-8 flex flex-col justify-between shadow-2xl lg:-translate-y-2">
+          <span class="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-gold text-navy font-extrabold text-xs uppercase tracking-wider px-4 py-1 rounded-full shadow">
+            Mais Escolhido
+          </span>
+
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-gold">Melhor Custo-Benefício</span>
+            <h3 class="mt-2 font-heading font-bold text-2xl text-white">Pro / Institucional</h3>
+            <p class="mt-2 text-sm text-slate-300">Site institucional completo com visual exclusivo para destacar sua marca e fechar mais negócios.</p>
+
+            <!-- O que você vai conseguir -->
+            <div class="my-6 rounded-xl bg-white/10 border border-white/15 p-4">
+              <p class="text-[11px] font-bold uppercase tracking-wider text-gold mb-2">O que você vai conseguir</p>
+              <ul class="space-y-2 text-xs sm:text-[13px] text-slate-200 leading-relaxed">
+                <li class="flex items-start gap-2"><span class="text-gold font-bold">●</span> Mais credibilidade e confiança logo no primeiro acesso.</li>
+                <li class="flex items-start gap-2"><span class="text-gold font-bold">●</span> Clientes mais decididos e qualificados chamando no WhatsApp.</li>
+                <li class="flex items-start gap-2"><span class="text-gold font-bold">●</span> Economia de tempo respondendo dúvidas repetidas.</li>
+              </ul>
+            </div>
+
+            <p class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">O que inclui</p>
+            <ul class="space-y-3 text-sm text-slate-200">
+              <li class="flex items-start gap-2.5"><span class="text-gold font-bold">✓</span> Várias seções completas e organizadas</li>
+              <li class="flex items-start gap-2.5"><span class="text-gold font-bold">✓</span> Visual exclusivo com as cores da sua marca</li>
+              <li class="flex items-start gap-2.5"><span class="text-gold font-bold">✓</span> Catálogo ou lista de serviços detalhada</li>
+              <li class="flex items-start gap-2.5"><span class="text-gold font-bold">✓</span> Mapa, dúvidas frequentes e provas sociais</li>
+              <li class="flex items-start gap-2.5"><span class="text-gold font-bold">✓</span> Base otimizada para aparecer no Google</li>
+            </ul>
+          </div>
+
+          <a
+            href="https://wa.me/5535998344010?text=Ol%C3%A1.%20Gostei%20do%20plano%20Pro%20%2F%20Institucional%20e%20quero%20solicitar%20uma%20proposta!"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="mt-8 block text-center bg-gold hover:bg-gold-hover text-navy font-extrabold text-sm py-3.5 rounded-xl transition-colors shadow-lg"
+          >
+            Solicitar proposta Pro
+          </a>
+        </div>
+
+        <!-- Plano Avançado / Loja -->
+        <div class="bg-white border border-slate-200 rounded-2xl p-8 flex flex-col justify-between shadow-sm hover:shadow-lg transition-shadow">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-[#1D4ED8]">Para Vender Mais</span>
+            <h3 class="mt-2 font-heading font-bold text-2xl text-navy">Avançado / Loja</h3>
+            <p class="mt-2 text-sm text-slate-600">Vitrine completa onde o cliente navega por categorias e já envia o pedido pronto no WhatsApp.</p>
+
+            <!-- O que você vai conseguir -->
+            <div class="my-6 rounded-xl bg-slate-50 border border-slate-200/80 p-4">
+              <p class="text-[11px] font-bold uppercase tracking-wider text-navy mb-2">O que você vai conseguir</p>
+              <ul class="space-y-2 text-xs sm:text-[13px] text-slate-600 leading-relaxed">
+                <li class="flex items-start gap-2"><span class="text-[#1D4ED8] font-bold">●</span> Fim das dezenas de fotos soltas enviadas na conversa.</li>
+                <li class="flex items-start gap-2"><span class="text-[#1D4ED8] font-bold">●</span> Facilidade total para o cliente escolher e pedir pelo celular.</li>
+                <li class="flex items-start gap-2"><span class="text-[#1D4ED8] font-bold">●</span> Atendimento mais ágil e aumento real nas vendas.</li>
+              </ul>
+            </div>
+
+            <p class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">O que inclui</p>
+            <ul class="space-y-3 text-sm text-slate-600">
+              <li class="flex items-start gap-2.5"><span class="text-gold font-bold">✓</span> Loja virtual / Catálogo completo com abas</li>
+              <li class="flex items-start gap-2.5"><span class="text-gold font-bold">✓</span> Filtros por categoria e carrinho WhatsApp</li>
+              <li class="flex items-start gap-2.5"><span class="text-gold font-bold">✓</span> Estrutura avançada e recursos extras</li>
+              <li class="flex items-start gap-2.5"><span class="text-gold font-bold">✓</span> Otimização máxima de velocidade no celular</li>
+              <li class="flex items-start gap-2.5"><span class="text-gold font-bold">✓</span> Orientação completa para gerenciar itens</li>
+            </ul>
+          </div>
+
+          <a
+            href="https://wa.me/5535998344010?text=Ol%C3%A1.%20Gostei%20do%20plano%20Avan%C3%A7ado%20%2F%20Loja%20e%20quero%20solicitar%20uma%20proposta!"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="mt-8 block text-center border-2 border-navy text-navy hover:bg-navy hover:text-white font-bold text-sm py-3.5 rounded-xl transition-colors"
+          >
+            Solicitar proposta Avançada
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       FOOTER + CTA FINAL (Navy Profundo)
+       ========================================================= -->
+  <footer id="contato" class="bg-navy text-slate-300">
+    <div class="max-w-6xl mx-auto px-5 sm:px-6 py-16">
+
+      <!-- Banner CTA -->
+      <div class="mb-14 p-8 sm:p-10 rounded-2xl bg-navy-light border border-gold/30 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div>
+          <h3 class="font-heading font-extrabold text-2xl sm:text-3xl text-white">
+            Pronto para alavancar sua presença digital?
+          </h3>
+          <p class="mt-2 text-sm sm:text-base text-slate-300">
+            Mande uma mensagem agora e receba uma proposta clara para o seu site.
+          </p>
+        </div>
+        <a
+          href="https://wa.me/5535998344010?text=Ol%C3%A1.%20Quero%20saber%20mais%20sobre%20os%20sites%20e%20como%20funciona!"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="shrink-0 inline-flex items-center justify-center gap-2 bg-gold hover:bg-gold-hover text-navy font-semibold text-sm px-7 py-3.5 rounded-xl shadow-md transition-colors"
+        >
+          <span>Chamar no WhatsApp</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6l6 6-6 6" />
+          </svg>
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10">
+
+        <!-- Logo + Sobre -->
+        <div class="md:col-span-5">
+          <a href="#inicio" class="inline-flex items-center bg-white rounded-xl px-3.5 py-2 shadow-sm ring-1 ring-white/20">
+            <img
+              src="{{ get_asset_url('/Gemini_Generated_Image_b4112e449da30421.png') }}"
+              alt="Logo Evolua Web"
+              class="h-16 w-auto object-contain rounded-lg mix-blend-multiply"
+              onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+            />
+            <div class="hidden flex items-center gap-2.5 pr-1">
+              <svg class="w-8 h-8 shrink-0" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect width="40" height="40" rx="10" fill="#0B192C" />
+                <path d="M9 12H19V15H12.5V18.5H18V21.5H12.5V25H19V28H9V12Z" fill="#C8A24D" />
+                <path d="M21 12L23.7 23.2L26.5 15L29.3 23.2L32 12H35L30.8 28H27.8L26.5 20.5L25.2 28H22.2L18 12H21Z" fill="#FFFFFF" />
+              </svg>
+              <div class="leading-none">
+                <span class="block font-heading font-extrabold text-sm tracking-tight text-navy">EVOLUA</span>
+                <span class="block font-heading font-bold text-[10px] tracking-[0.22em] text-gold">WEB</span>
+              </div>
+            </div>
+          </a>
+          <p class="mt-4 text-sm text-slate-400 leading-relaxed max-w-sm">
+            Criação de sites profissionais, rápidos e estratégicos para empresas e prestadores de serviço que querem vender mais online.
+          </p>
+        </div>
+
+        <!-- Links -->
+        <div class="md:col-span-3">
+          <h4 class="text-xs font-bold uppercase tracking-widest text-gold mb-4">Navegação</h4>
+          <ul class="space-y-2.5 text-sm">
+            <li><button type="button" data-page="inicio" class="page-switch-btn hover:text-white transition-colors">Início</button></li>
+            <li><button type="button" data-page="modelos" class="page-switch-btn hover:text-white transition-colors">Modelos Feitos</button></li>
+            <li><button type="button" data-page="planos" class="page-switch-btn hover:text-white transition-colors">Planos</button></li>
+          </ul>
+        </div>
+
+        <!-- Contatos -->
+        <div class="md:col-span-4">
+          <h4 class="text-xs font-bold uppercase tracking-widest text-gold mb-4">Contato Direto</h4>
+          <ul class="space-y-3.5 text-sm">
+            <li>
+              <a
+                href="https://wa.me/5535998344010?text=Ol%C3%A1.%20Quero%20saber%20mais%20sobre%20os%20sites%20e%20como%20funciona!"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2.5 text-white hover:text-gold transition-colors font-medium"
+              >
+                <svg class="w-4 h-4 text-gold shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.47 0 .11 5.36.11 11.95c0 2.11.55 4.17 1.6 5.99L0 24l6.24-1.64a11.9 11.9 0 0 0 5.82 1.49h.01c6.59 0 11.95-5.36 11.95-11.95 0-3.19-1.24-6.19-3.5-8.42z"/>
+                </svg>
+                (35) 99834-4010
+              </a>
+            </li>
+            <li>
+              <a
+                href="mailto:evolua.web10@gmail.com"
+                class="inline-flex items-center gap-2.5 text-white hover:text-gold transition-colors font-medium break-all"
+              >
+                <svg class="w-4 h-4 text-gold shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                </svg>
+                evolua.web10@gmail.com
+              </a>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="mt-12 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400">
+        <span>© <span id="year"></span> EVOLUA WEB. Todos os direitos reservados.</span>
+        <span>Desenvolvimento Web Sob Medida</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- BOTÃO FLUTUANTE WHATSAPP -->
+  <a
+    href="https://wa.me/5535998344010?text=Ol%C3%A1.%20Quero%20saber%20mais%20sobre%20os%20sites%20e%20como%20funciona!"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Falar no WhatsApp"
+    class="fixed bottom-5 right-5 z-50 w-14 h-14 rounded-full bg-[#25D366] hover:bg-[#1FB858] text-white shadow-[0_8px_28px_rgba(37,211,102,0.45)] flex items-center justify-center transition-transform duration-200 hover:scale-110"
+  >
+    <svg class="w-7 h-7 fill-current" viewBox="0 0 24 24">
+      <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.47 0 .11 5.36.11 11.95c0 2.11.55 4.17 1.6 5.99L0 24l6.24-1.64a11.9 11.9 0 0 0 5.82 1.49h.01c6.59 0 11.95-5.36 11.95-11.95 0-3.19-1.24-6.19-3.5-8.42zM12.07 21.8h-.01a9.84 9.84 0 0 1-5.02-1.37l-.36-.21-3.7.97.99-3.61-.24-.37a9.82 9.82 0 0 1-1.51-5.26c0-5.43 4.42-9.85 9.86-9.85 2.63 0 5.1 1.03 6.96 2.89a9.8 9.8 0 0 1 2.88 6.96c0 5.44-4.42 9.85-9.85 9.85zm5.4-7.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.48-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35z"/>
+    </svg>
+  </a>
+
+  <script>
+    // Ano dinâmico no rodapé
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Menu Hambúrguer (Desktop e Mobile)
+    const menuBtn = document.getElementById('menu-btn');
+    const mobileNav = document.getElementById('mobile-nav');
+
+    function closeMenu() {
+      mobileNav.classList.add('hidden');
+      menuBtn.setAttribute('aria-expanded', 'false');
+    }
+
+    menuBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const isHidden = mobileNav.classList.toggle('hidden');
+      menuBtn.setAttribute('aria-expanded', String(!isHidden));
+    });
+
+    // Fechar dropdown ao clicar fora
+    document.addEventListener('click', (e) => {
+      if (!mobileNav.classList.contains('hidden') && !mobileNav.contains(e.target) && !menuBtn.contains(e.target)) {
+        closeMenu();
+      }
+    });
+
+    document.querySelectorAll('.m-link').forEach(link => {
+      link.addEventListener('click', closeMenu);
+    });
+
+    // Alternância de Páginas Internas (SPA: Início / Modelos Feitos / Planos)
+    const pageViews = document.querySelectorAll('.page-view');
+    const navTabs = document.querySelectorAll('.nav-tab-btn');
+
+    function switchPage(pageId, scrollToTop = true) {
+      pageViews.forEach(view => view.classList.remove('active'));
+      const targetView = document.getElementById('view-' + pageId);
+      if (targetView) targetView.classList.add('active');
+
+      navTabs.forEach(tab => {
+        tab.classList.toggle('active', tab.getAttribute('data-page') === pageId);
+      });
+
+      if (scrollToTop) {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    document.querySelectorAll('.page-switch-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const page = btn.getAttribute('data-page');
+        if (page) switchPage(page, true);
+      });
+    });
+
+    // Links âncora do menu hambúrguer
+    document.querySelectorAll('.anchor-nav-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const anchorId = btn.getAttribute('data-anchor');
+        closeMenu();
+        switchPage('inicio', false);
+
+        setTimeout(() => {
+          const targetEl = document.getElementById(anchorId);
+          if (targetEl) {
+            targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          } else {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }
+        }, 60);
+      });
+    });
+
+    // Filtro de Categorias na aba Modelos Feitos
+    const filterBtns = document.querySelectorAll('.model-filter-btn');
+    const modelCards = document.querySelectorAll('.model-card');
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const filter = btn.getAttribute('data-filter');
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        modelCards.forEach(card => {
+          const cat = card.getAttribute('data-category');
+          if (filter === 'todos' || cat === filter) {
+            card.style.display = 'flex';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    });
+
+    // Abas interativas de serviços
+    const tabs = document.querySelectorAll('.svc-tab');
+    const panels = document.querySelectorAll('.svc-panel');
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        const target = tab.getAttribute('data-tab');
+        tabs.forEach(t => t.classList.remove('active'));
+        panels.forEach(p => p.classList.remove('active'));
+        tab.classList.add('active');
+        const panel = document.getElementById('panel-' + target);
+        if (panel) panel.classList.add('active');
+      });
+    });
+
+    // Acordeão FAQ
+    document.querySelectorAll('.faq-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        btn.parentElement.classList.toggle('open');
+      });
+    });
+
+    // Scroll reveal suave
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
